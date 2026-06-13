@@ -53,31 +53,33 @@ export function MentorPanel({ selectedChallenge }) {
   }
 
   return (
-    <section id="mentor" className="rounded-lg border border-alloy/70 bg-graphite/80 p-5">
-      <div className="flex items-center gap-3">
-        <Brain className="h-5 w-5 text-amber" />
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Mentor</p>
-          <h2 className="text-xl font-semibold">Socratic assist</h2>
+    <div className="h-full flex flex-col justify-between" id="mentor">
+      <div>
+        <div className="flex items-center gap-3">
+          <Brain className="h-5 w-5 text-red-500" />
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-red-500 font-bold">Mentor</p>
+            <h2 className="text-xl font-semibold text-zinc-100">Socratic Assist</h2>
+          </div>
         </div>
+        <p className="mt-4 rounded-xl border border-zinc-900 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-400">
+          {reply}
+        </p>
       </div>
-      <p className="mt-4 rounded border border-alloy/70 bg-canvas p-4 text-sm leading-6 text-steel">
-        {reply}
-      </p>
       <form onSubmit={askMentor} className="mt-4 grid gap-3">
         <textarea
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          placeholder="I keep failing when..."
-          className="min-h-24 resize-none rounded border border-alloy bg-canvas p-3 text-sm text-mist outline-none focus:border-amber"
+          placeholder="I keep failing because my loops aren't exit condition..."
+          className="min-h-24 resize-none rounded-xl border border-zinc-850 bg-zinc-900/60 p-3 text-xs text-zinc-100 outline-none focus:border-red-500/50 transition-colors"
         />
         <button
           disabled={busy || !message.trim()}
-          className="min-h-11 rounded bg-amber px-4 font-semibold text-canvas disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-px"
+          className="min-h-11 rounded-xl bg-red-600 px-4 font-semibold text-white hover:bg-red-500 transition-all shadow-lg shadow-red-900/20 disabled:cursor-not-allowed disabled:opacity-50 active:translate-y-px"
         >
-          {busy ? "Thinking" : "Ask mentor"}
+          {busy ? "Thinking..." : "Ask mentor"}
         </button>
       </form>
-    </section>
+    </div>
   );
 }

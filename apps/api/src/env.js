@@ -6,9 +6,9 @@ const envSchema = z.object({
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_SECRET_KEY: z.string().optional(),
   REDIS_URL: z.string().optional(),
-  JUDGE0_URL: z.string().url().default("https://judge0-ce.p.rapidapi.com"),
-  JUDGE0_API_KEY: z.string().optional(),
-  JUDGE0_API_HOST: z.string().default("judge0-ce.p.rapidapi.com"),
+  // Piston is the code execution backend (free, no key required).
+  // Default: public Piston instance hosted at emkc.org
+  PISTON_URL: z.string().url().default("https://emkc.org"),
   GEMINI_API_KEY: z.string().optional(),
   AI_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(12)
 });

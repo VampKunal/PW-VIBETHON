@@ -12,10 +12,12 @@ export default {
         alloy: "#3F3F46",
         mist: "#F4F4F5",
         steel: "#A1A1AA",
-        amber: "#D99A2B"
+        amber: "#EF4444",
+        primary: "#EF4444"
       },
       boxShadow: {
-        amber: "0 0 0 1px rgba(217,154,43,.22), 0 24px 80px rgba(217,154,43,.08)"
+        amber: "0 0 0 1px rgba(239,68,68,.22), 0 24px 80px rgba(239,68,68,.08)",
+        redGlow: "0 0 15px rgba(239,68,68,0.25)"
       }
     }
   },

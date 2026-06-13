@@ -59,12 +59,12 @@ export function MotionChapters() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden border-t border-alloy/70 py-32 md:py-48">
-      <div className="parallax-band absolute inset-x-0 top-20 h-80 bg-[radial-gradient(circle_at_center,rgba(217,154,43,.18),transparent_36rem)]" />
+    <section ref={sectionRef} className="relative overflow-hidden border-t border-zinc-900 py-32 md:py-48">
+      <div className="parallax-band absolute inset-x-0 top-20 h-80 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.08),transparent_36rem)]" />
       <div className="relative mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-12 px-4 md:grid-cols-[.75fr_1.25fr] md:px-8">
         <div className="md:sticky md:top-28 md:h-fit">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber">Progress Engine</p>
-          <h2 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-none tracking-tight">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-red-500 font-bold">Progress Engine</p>
+          <h2 className="mt-4 max-w-xl text-[clamp(2.5rem,5vw,5rem)] font-bold leading-none tracking-tight text-white">
             Every miss becomes map data.
           </h2>
         </div>
@@ -72,10 +72,10 @@ export function MotionChapters() {
           {chapters.map((chapter) => (
             <article
               key={chapter.title}
-              className="stack-card min-h-64 rounded-lg border border-alloy/70 bg-graphite/95 p-8 shadow-amber"
+              className="stack-card min-h-64 rounded-2xl border border-zinc-850 bg-zinc-950/95 p-8 shadow-2xl shadow-red-950/5"
             >
-              <h3 className="text-3xl font-semibold">{chapter.title}</h3>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-steel">{chapter.body}</p>
+              <h3 className="text-2xl font-bold text-zinc-100">{chapter.title}</h3>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">{chapter.body}</p>
             </article>
           ))}
         </div>

@@ -7,13 +7,14 @@ import {
   starterChallenges,
   starterDependencies,
   starterSkills,
+  domainRoadmaps,
   submitCodeSchema,
   updateBkt,
   updateSm2
 } from "@coderrpg/shared";
 import { requireUser } from "./auth.js";
 import { env } from "./env.js";
-import { submitToJudge0 } from "./judge0.js";
+import { submitToPiston } from "./piston.js";
 import { getDiagnosisQueue } from "./queues.js";
 import { emitToUser } from "./realtime.js";
 import { checkAiRateLimit } from "./aiLimiter.js";
@@ -34,10 +35,13 @@ routes.get("/health", (c) => {
 
 routes.get("/catalog", (c) => {
   try {
+    const domainKey = c.req.query("domain") || "basics";
+    const roadmap = domainRoadmaps[domainKey] || domainRoadmaps.basics;
+
     return c.json({
-      skills: starterSkills,
-      dependencies: starterDependencies,
-      challenges: starterChallenges.map(({ starterCode, ...challenge }) => ({
+      skills: roadmap.skills,
+      dependencies: roadmap.dependencies,
+      challenges: roadmap.challenges.map(({ starterCode, ...challenge }) => ({
         ...challenge,
         starterCode
       }))
@@ -70,14 +74,14 @@ routes.post("/submissions", async (c) => {
 
     let judge;
     try {
-      judge = await submitToJudge0({
+      judge = await submitToPiston({
         code: body.code,
-        languageId: body.languageId,
+        languageKey: body.languageKey,
         stdin: challenge.publicTests[0]?.input || ""
       });
-    } catch (judgeErr) {
-      console.error("Judge0 submission failed:", judgeErr);
-      return c.json({ error: `Code execution service failed: ${judgeErr.message}` }, 502);
+    } catch (pistonErr) {
+      console.error("Piston submission failed:", pistonErr);
+      return c.json({ error: `Code execution service failed: ${pistonErr.message}` }, 502);
     }
 
     const accepted = judge.statusId === 3;
@@ -86,7 +90,7 @@ routes.post("/submissions", async (c) => {
       user_id: auth.user.id,
       challenge_id: body.challengeId,
       skill_id: body.skillId,
-      language_id: body.languageId,
+      language_id: body.languageKey,
       code,
       status: judge.status,
       accepted,

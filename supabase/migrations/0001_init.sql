@@ -47,7 +47,7 @@ create table public.challenges (
   skill_id text not null references public.skills(id) on delete cascade,
   title text not null,
   prompt text not null,
-  language_id integer not null,
+  language_id text not null,
   starter_code text not null,
   hidden_tests jsonb not null default '[]',
   public_tests jsonb not null default '[]',
@@ -61,7 +61,7 @@ create table public.submissions (
   user_id uuid not null references public.users(id) on delete cascade,
   challenge_id text not null references public.challenges(id) on delete cascade,
   skill_id text not null references public.skills(id) on delete cascade,
-  language_id integer not null,
+  language_id text not null,
   code text not null,
   status text not null,
   accepted boolean not null default false,
@@ -188,7 +188,7 @@ values
     'syntax-basics',
     'Sum Two',
     'Write a function named solve that returns the sum of two numbers.',
-    63,
+    'javascript',
     'function solve(a, b) {
   return 0;
 }
@@ -202,7 +202,7 @@ values
     'branching',
     'Gatekeeper',
     'Return pass when score is at least 70, otherwise return train.',
-    63,
+    'javascript',
     'function solve(score) {
   return "";
 }
@@ -216,7 +216,7 @@ values
     'loops',
     'Loop Relic',
     'Return the sum of all numbers from 1 through n.',
-    63,
+    'javascript',
     'function solve(n) {
   return 0;
 }

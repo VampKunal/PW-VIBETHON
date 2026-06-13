@@ -52,7 +52,7 @@ export function ChallengePanel({ challenge, onAccepted, onDiagnosis }) {
     const payload = submitCodeSchema.parse({
       challengeId: challenge.id,
       skillId: challenge.skillId,
-      languageId: challenge.languageId,
+      languageKey: challenge.languageKey || "javascript",
       code
     });
 
@@ -84,25 +84,25 @@ export function ChallengePanel({ challenge, onAccepted, onDiagnosis }) {
   }
 
   return (
-    <section id="challenge" className="overflow-hidden rounded-lg border border-alloy/70 bg-graphite/90">
-      <div className="grid gap-4 border-b border-alloy/70 p-5 md:grid-cols-[1fr_auto] md:items-start">
+    <div id="challenge" className="overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-950/90 shadow-2xl shadow-red-950/5">
+      <div className="grid gap-4 border-b border-zinc-900 p-5 md:grid-cols-[1fr_auto] md:items-start">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-red-500 font-bold">
             {challenge.difficulty === "boss" ? "Boss Battle" : "Challenge"}
           </p>
-          <h2 className="mt-2 text-3xl font-semibold">{challenge.title}</h2>
-          <p className="mt-3 max-w-3xl text-steel">{challenge.prompt}</p>
+          <h2 className="mt-2 text-2xl font-bold text-zinc-100">{challenge.title}</h2>
+          <p className="mt-3 max-w-3xl text-zinc-400 text-sm leading-relaxed">{challenge.prompt}</p>
         </div>
         <button
           onClick={submit}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-amber px-5 font-semibold text-canvas active:translate-y-px"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-6 font-semibold text-white hover:bg-red-500 transition-colors shadow-lg shadow-red-900/20 active:translate-y-px"
         >
           {challenge.difficulty === "boss" ? <Skull className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          Run in Judge0
+          Run Sandbox
         </button>
       </div>
       <div className="grid gap-0 md:grid-cols-[1fr_320px]">
-        <div className="min-h-[420px] border-b border-alloy/70 md:border-b-0 md:border-r">
+        <div className="min-h-[420px] border-b border-zinc-900 md:border-b-0 md:border-r border-zinc-900">
           <MonacoEditor
             height="520px"
             defaultLanguage="javascript"
@@ -117,24 +117,24 @@ export function ChallengePanel({ challenge, onAccepted, onDiagnosis }) {
             }}
           />
         </div>
-        <aside className="p-5">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">Public Tests</p>
+        <aside className="p-5 bg-zinc-950/40">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-red-500 font-bold">Public Tests</p>
           <div className="mt-4 grid gap-3">
             {challenge.publicTests.map((test) => (
-              <div key={`${test.input}-${test.expected}`} className="rounded border border-alloy/70 bg-canvas p-3 font-mono text-xs">
-                <p className="text-steel">input: {test.input}</p>
-                <p className="mt-1 text-mist">expected: {test.expected}</p>
+              <div key={`${test.input}-${test.expected}`} className="rounded-xl border border-zinc-900 bg-zinc-950/80 p-3.5 font-mono text-[11px] leading-relaxed">
+                <p className="text-zinc-500">input: {test.input}</p>
+                <p className="mt-1 text-zinc-200">expected: {test.expected}</p>
               </div>
             ))}
           </div>
-          <p className="mt-5 font-mono text-sm text-amber">{status}</p>
-          <div className="mt-4 grid gap-2 text-sm text-steel">
+          <p className="mt-5 font-mono text-xs font-bold uppercase tracking-wider text-red-500">{status}</p>
+          <div className="mt-4 grid gap-2 text-xs text-zinc-400 font-mono">
             {events.map((event) => (
-              <p key={event} className="rounded border border-alloy/50 px-3 py-2">{event}</p>
+              <p key={event} className="rounded-xl border border-zinc-900 bg-zinc-900/30 px-3.5 py-2.5">{event}</p>
             ))}
           </div>
         </aside>
       </div>
-    </section>
+    </div>
   );
 }

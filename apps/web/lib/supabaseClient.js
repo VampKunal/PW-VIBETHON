@@ -12,16 +12,30 @@ export function createBrowserSupabase() {
 }
 
 export async function getAccessToken() {
+  if (typeof window !== "undefined") {
+    const mockToken = window.localStorage.getItem("mock_session_token");
+    if (mockToken) {
+      return mockToken;
+    }
+  }
+
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return "";
   }
 
-  const supabase = createBrowserSupabase();
-  const { data } = await supabase.auth.getSession();
-  return data.session?.access_token || "";
+  try {
+    const supabase = createBrowserSupabase();
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token || "";
+  } catch {
+    return "";
+  }
 }
 
 export function getUserIdFromToken(token) {
+  if (token && token.startsWith("mock-jwt-token-for-")) {
+    return token.replace("mock-jwt-token-for-", "");
+  }
   try {
     const payload = token.split(".")[1];
     const json = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));

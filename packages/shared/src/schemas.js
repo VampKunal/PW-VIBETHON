@@ -31,7 +31,7 @@ export const challengeSchema = z.object({
   skillId: z.string().min(1),
   title: z.string().min(1),
   prompt: z.string().min(1),
-  languageId: z.number().int().positive(),
+  languageKey: z.string().min(1),
   starterCode: z.string(),
   difficulty: z.enum(["easy", "medium", "hard", "boss"]),
   xp: z.number().int().positive(),
@@ -46,7 +46,7 @@ export const challengeSchema = z.object({
 export const submitCodeSchema = z.object({
   challengeId: z.string().min(1),
   skillId: z.string().min(1),
-  languageId: z.number().int().positive(),
+  languageKey: z.string().min(1),
   code: z.string().min(1).max(25000)
 });
 

@@ -18,7 +18,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 12% 0%, rgba(217, 154, 43, 0.15), transparent 32rem),
+    radial-gradient(circle at 12% 0%, rgba(239, 68, 68, 0.12), transparent 32rem),
     radial-gradient(circle at 90% 20%, rgba(244, 244, 245, 0.08), transparent 28rem),
     #09090b;
   color: #f4f4f5;
