@@ -28,8 +28,8 @@ export function MentorPanel({ selectedChallenge }) {
       },
       body: JSON.stringify({
         message,
-        challengeId: selectedChallenge.id,
-        skillId: selectedChallenge.skillId
+        challengeId: selectedChallenge?.id || "",
+        skillId: selectedChallenge?.skillId || ""
       })
     });
 

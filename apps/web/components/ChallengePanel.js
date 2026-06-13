@@ -13,12 +13,14 @@ const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
 });
 
 export function ChallengePanel({ challenge, onAccepted, onDiagnosis }) {
-  const [code, setCode] = useState(challenge.starterCode);
+  const [code, setCode] = useState(challenge?.starterCode || "");
   const [status, setStatus] = useState("Ready");
   const [events, setEvents] = useState([]);
 
   useEffect(() => {
-    setCode(challenge.starterCode);
+    if (challenge) {
+      setCode(challenge.starterCode || "");
+    }
   }, [challenge]);
 
   useEffect(() => {
@@ -81,6 +83,15 @@ export function ChallengePanel({ challenge, onAccepted, onDiagnosis }) {
         nextAction: "hint"
       });
     }
+  }
+
+  if (!challenge) {
+    return (
+      <div id="challenge" className="flex flex-col h-[520px] items-center justify-center border border-zinc-800/80 bg-zinc-950/90 rounded-2xl p-6 text-center text-zinc-500 font-mono text-sm shadow-2xl">
+        <Play className="h-8 w-8 text-zinc-700 animate-pulse mb-3" />
+        No active challenge selected. Choose a skill node.
+      </div>
+    );
   }
 
   return (
