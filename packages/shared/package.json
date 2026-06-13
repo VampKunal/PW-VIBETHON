@@ -1,0 +1,17 @@
+{
+  "name": "@coderrpg/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "build": "node -e \"import('./src/index.js').then(() => console.log('shared ok'))\"",
+    "lint": "node -e \"import('./src/index.js').then(() => console.log('shared lint ok'))\""
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

@@ -1,0 +1,54 @@
+@import "@xyflow/react/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #09090b;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(217, 154, 43, 0.15), transparent 32rem),
+    radial-gradient(circle at 90% 20%, rgba(244, 244, 245, 0.08), transparent 28rem),
+    #09090b;
+  color: #f4f4f5;
+  overflow-x: hidden;
+  font-family: "Geist", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  z-index: 50;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.react-flow__node {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.react-flow__attribution {
+  display: none;
+}
